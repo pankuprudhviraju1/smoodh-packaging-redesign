@@ -1,0 +1,139 @@
+<div id="smoodh-grip-view">
+  <style>
+    #smoodh-grip-view{color:var(--foreground);padding-top:6px}
+    #smoodh-grip-view .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center}
+    #smoodh-grip-view .model{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}
+    #smoodh-grip-view figcaption{font-weight:500;margin-top:6px}
+    #smoodh-grip-view svg{display:block;width:100%}
+    #smoodh-grip-view .chooser{margin-top:15px}
+    #smoodh-grip-view .between{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+    #smoodh-grip-view .dim{color:var(--muted-foreground)}
+    #smoodh-grip-view .caption{margin-top:3px}
+  </style>
+  <div class="pair">
+    <figure class="model">
+      <svg role="img" aria-label="Round cap with narrow ridges above a ring around the neck"></svg>
+      <figcaption>Round reference</figcaption>
+      <span class="text-small dim caption">Fine vertical ribs</span>
+    </figure>
+    <figure class="model">
+      <svg role="img" aria-label="Wider proposed cap with eight rounded grips and an anticlockwise arrow"></svg>
+      <figcaption>Proposed cap</figcaption>
+      <span class="text-small dim caption">Eight rounded grips</span>
+    </figure>
+  </div>
+  <div class="chooser">
+    <div class="between">
+      <label for="smoodh-cap-position">Cap position</label>
+      <output for="smoodh-cap-position" aria-live="polite"></output>
+    </div>
+    <input class="form-range" type="range" id="smoodh-cap-position" min="0" max="100" value="12" step="1">
+    <div class="between text-small dim"><span>Closed</span><span>Schematic</span><span>Lifted off</span></div>
+  </div>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('smoodh-grip-view'),svg=root.querySelectorAll('svg'),slider=root.querySelector('input'),out=root.querySelector('output');
+ const {sin,cos,PI,min,max}=Math, tau=PI*2;
+ const bg='var(--background)',fg='var(--foreground)',c1='var(--viz-series-1)',c2='var(--viz-series-2)';
+ const mix=(ink,t,base=bg)=>'color-mix(in srgb, '+ink+' '+t+'%, '+base+')';
+ const edge=mix(fg,47),rule=mix(fg,26),thin=mix(fg,12),round=x=>Math.round(x*100)/100;
+ const p=(x,y)=>round(x)+' '+round(y);
+ const path=(d,f='none',s='none',w=.8)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
+ function draw(el,b,t){
+   let w=el.getBoundingClientRect().width||270;
+   const height=Math.ceil(Math.min(244,w*.98)), scale=height/(202+105*t);
+   el.setAttribute('height',height);
+   el.setAttribute('viewBox','0 0 '+w+' '+height);
+   let a='',col=b?c2:c1, ang=.41, phase=(b?-.135:.02)+6.8*Math.min(t,.46);
+   const ellipse=(x,y,rx,ry,f,s=edge,sw=.85)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+sw+'"/>';
+   const arc=(r,y,aa,bb,n=60)=>Array.from({length:n+1},(_,i)=>{let a=aa+(bb-aa)*i/n;return p(r*cos(a),y-r*sin(a)*ang)}).join('L');
+   const front=(r,y)=>arc(r,y,PI,tau);
+   const cyl=(r,y,h,f,top,s=edge)=>path('M'+front(r,y+h)+'L'+arc(r,y,tau,PI)+'Z',f,s)+ellipse(0,y,r,r*ang,top,s);
+   const top=44,skirt=63,d=81*t,neck=top+skirt+d+2, y=neck-55;
+   const capTop=top-34*t;
+   const band=neck, end=band+19;
+   const field=b?'wave':'plain',id='cap-'+field;
+   a+='<defs><linearGradient id="'+id+'"><stop stop-color="'+mix(col,36)+'"/><stop offset="0.27" stop-color="'+mix(col,9)+'"/><stop offset="0.6" stop-color="'+mix(col,18)+'"/><stop offset="1" stop-color="'+mix(col,48)+'"/></linearGradient></defs>';
+   a+=path('M-59 '+(end+4)+'L-59 '+(end+17)+'Q-60 '+(end+24)+' -74 '+(end+36)+'L-87 '+(end+50)+'Q0 '+(end+64)+' 87 '+(end+50)+'L74 '+(end+36)+'Q60 '+(end+24)+' 59 '+(end+17)+'L59 '+(end+4)+'Z',mix(fg,5),edge);
+   a+=path('M'+front(59,end+15),'none',rule);
+   a+=path('M'+front(59,end+20),'none',thin);
+   a+=cyl(76,end-3,6,mix(fg,15),mix(fg,6));
+   a+=ellipse(0,band,73,73*ang,mix(fg,7));
+   a+=cyl(61,y,end+8-y,mix(fg,7),mix(fg,4));
+   a+=ellipse(0,y,56,56*ang,mix(fg,17));
+   a+=path('M'+arc(56,y+6,PI*.14,.86*PI),'none',rule);
+   for(let i=0;i<3;i++){
+     let curve='M';
+     for(let j=0;j<=52;j++){
+       let h=j/52,v=PI+h*PI;
+       curve+=p(64*cos(v),y+11+i*13-(h-.5)*11-64*sin(v)*ang)+(j<52?'L':'');
+     }
+     a+=path(curve,'none',edge,5)+path(curve,'none',bg,3.5);
+   }
+   a+=path("M"+front(76,end+3)+"L"+arc(76,end-2,tau,PI)+"Z",mix(fg,19),edge);
+   a+=path('M'+front(75,end)+'L'+arc(73,band,tau,PI)+'Z',mix(fg,12),edge);
+   a+=path('M'+front(74,end-5),'none',rule);
+   for(let i=0;i<11;i++){
+     let u=PI+(i+.5)*PI/11,x=72*cos(u),v=band-72*ang*sin(u);
+     a+=path('M'+p(x-2,v)+'v-2.6h4v2.6',mix(fg,18),rule,.6);
+   }
+   const rr=u=>b?75+3.9*(1+cos(8*(u-phase))):75;
+   const point=(u,z,step=0)=>p((rr(u)-step)*cos(u),capTop+z-ang*(rr(u)-step)*sin(u));
+   const trace=(aa,bb,z,bv=0,n=120)=>Array.from({length:n+1},(_,i)=>point(aa+(bb-aa)*i/n,z,bv)).join('L');
+   a+=path('M'+trace(PI,tau,skirt,1.8)+'L'+trace(tau,PI,5)+'Z','url(#'+id+')',edge);
+   if(b){
+     for(let i=0;i<8;i++){
+       let u=(phase+i*PI/4+tau)%tau;
+       if(u<PI-.3&&u>.3)continue;
+       if(u<.3)u+=tau;
+       let m=max(PI,u-.34),n=min(tau,u+.34);
+       if(n<=m)continue;
+       let center=max(m,min(n,u));
+       a+=path('M'+trace(m,n,skirt-3,1,18)+'L'+trace(n,m,5,0,18)+'Z',mix(col,16));
+       if(n>center)a+=path('M'+trace(center,n,skirt-3,1,14)+'L'+trace(n,center,5,0,14)+'Z',mix(col,34));
+       for(let k=-1;k<=1;k++){
+         let v=u+k*.093;
+         if(v>PI&&v<tau){
+           a+=path('M'+point(v,12)+'L'+point(v,skirt-9,.2),'none',mix(col,84),2.3);
+           a+=path('M'+point(v-.009,12)+'L'+point(v-.009,skirt-9,.2),'none',mix(col,6),.85);
+         }
+       }
+     }
+   }else{
+     for(let i=0;i<56;i++){
+       let v=PI+(i+.5)*PI/56;
+       a+=path('M'+point(v,8)+'L'+point(v,skirt-5,.6),'none',mix(col,68),1.25);
+     }
+   }
+   a+=path('M'+trace(PI,tau,skirt-2,1),'none',rule,.75);
+   a+=path('M'+trace(0,tau,5,0,220)+'Z',mix(col,25),edge,1);
+   a+=path('M'+trace(0,tau,0,4,220)+'Z',mix(col,8),mix(col,70),.9);
+   if(b){
+     a+=ellipse(0,capTop,61,61*ang,mix(col,4),mix(col,45));
+     const start=phase-.23,stop=start+PI,R=37;
+     const tip=(along,rad)=>p((R+rad)*cos(stop)-along*sin(stop),capTop-ang*((R+rad)*sin(stop)+along*cos(stop)));
+     a+=path('M'+arc(R,capTop,start,stop)+'M'+tip(-14,13)+'L'+tip(0,0)+'L'+tip(-14,-13),'none',col,4.6);
+   }
+   el.innerHTML='<g transform="translate('+w/2+' '+(34*t*scale)+') scale('+scale+')">'+a+'</g>';
+ }
+ function paint(){
+   const val=slider.valueAsNumber,phase=val<3?'Seated':val<34?'Band apart, cap still on':val<47?'Clearing the threads':'Cap off, band remains';
+   out.textContent=phase;slider.setAttribute('aria-valuetext',phase);
+   svg.forEach((el,i)=>draw(el,i,val/100));
+ }
+ function setState(st){
+   const v=st?.privateContent?.position;
+   if(Number.isFinite(v)&&v>=0&&v<=100)slider.value=String(Math.round(v));
+   paint();
+ }
+ slider.addEventListener('input',paint);
+ slider.addEventListener('change',()=>{
+   window.openai?.setWidgetState?.({modelContent:null,privateContent:{position:slider.valueAsNumber}})?.catch(()=>{});
+ });
+ window.addEventListener('openai:set_globals',ev=>{if(ev.detail?.globals?.widgetState)setState(ev.detail.globals.widgetState)});
+ const resize=new ResizeObserver(paint);
+ resize.observe(root.querySelector('.pair'));
+ setState(window.openai?.widgetState);
+})();
+</script>

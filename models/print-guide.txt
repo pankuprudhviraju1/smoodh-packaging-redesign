@@ -1,0 +1,16 @@
+Smoodh cap study | Tactile comparison models
+
+These two solid models let you feel the difference between a finely ribbed round cap and a cap with eight broad grips. Both are untested shape samples. Keep them away from small children.
+
+Model A    Round reference. 30.0 mm outside diameter, 14.0 mm high.
+Model B    Eight rounded grips. 33.6 mm across opposite tips, 30.0 mm across opposite valleys, 14.16 mm high including the raised arrow.
+
+The 30 mm baseline is an illustrative choice. The photos do not establish dimensions. Model A is a reference shape inspired by the photos. Neither part is a replica or an engineering drawing of the production cap.
+
+For a side-by-side print
+Open both STL files in millimetres and at the same scale. Put the flat bottom of each sample on the build plate. Use the same material, layer height and finish. A fine print helps resolve the small ribs. The meshes enclose solid shapes, so choose infill in the slicer. Inspect for sharp edges before handling.
+
+For a design discussion
+Compare where your thumb and fingertips sit, how readily they slip and whether the ridges feel comfortable. For the same torque, the ideal tangential force at the high points of B is 15 / 16.8 = 89.3% of that at the edge of A. This does not predict actual hand effort or change the torque acting on the bottle.
+
+These shapes have no threads, seal, or tamper band. Do not fit them to a bottle, use them with food or use them as opening tools. The band in the illustration is for context. Actual opening performance requires functional prototypes on fully sealed packs and controlled torque tests.

@@ -1,0 +1,12 @@
+.DS_Store
+*.HEIC
+*.heic
+*.eml
+.env
+.env.*
+.vercel/
+.openai/
+node_modules/
+__pycache__/
+.venv/
+build/
