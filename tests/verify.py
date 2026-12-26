@@ -1,4 +1,5 @@
 """Validate the static export, sample meshes, distribution archive and documentation."""
+from base64 import b64encode
 from collections import Counter
 from hashlib import sha256
 from html.parser import HTMLParser
@@ -7,6 +8,7 @@ from pathlib import Path
 from struct import Struct, unpack_from
 from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
+import json
 import re
 import sys
 import unittest
@@ -48,6 +50,30 @@ class CaseStudy(unittest.TestCase):
         self.assertIn(fragment.strip(), frame["data-srcdoc"])
         for doc in (outer, Document(frame["data-srcdoc"])):
             self.assertIn("default-src 'none'", doc.policies[0])
+
+    def test_tether_pages(self):
+        for filename in ("index.html", "inspect.html"):
+            page = (ROOT / "demo/tether" / filename).read_text(encoding="utf-8")
+            policy, = Document(page).policies
+            self.assertIn("default-src 'none'", policy)
+            script, = re.findall(r"<script>(.*?)</script>", page, re.DOTALL)
+            digest = b64encode(sha256(script.encode()).digest()).decode()
+            self.assertIn(f"script-src 'sha256-{digest}'", policy)
+            self.assertNotIn("script-src 'unsafe-inline'", policy)
+            ids = re.findall(r' id="([^"]+)"', page)
+            self.assertEqual(len(ids), len(set(ids)))
+        for name, angle in (("closed", 0), ("parked", 180)):
+            data = (ROOT / "models/tether" / f"C-{name}.glb").read_bytes()
+            magic, version, size, length, kind = unpack_from("<4sIII4s", data)
+            self.assertEqual((magic, version, size, kind), (b"glTF", 2, len(data), b"JSON"))
+            study = json.loads(data[20:20 + length])
+            self.assertEqual(study["extras"]["poseDegrees"], angle)
+            self.assertEqual(study["extras"]["combinedArcFraction"], 2 * 31.5 / 360)
+            self.assertEqual(study["extras"]["rootArcDegrees"], 31.5)
+            self.assertEqual(len(study["meshes"]), 5)
+            self.assertTrue((ROOT / "design/tether" / f"C-{name}.png").is_file())
+        for name in ("closeup", "sequence"):
+            self.assertTrue((ROOT / "design/tether" / f"{name}.png").is_file())
 
     def test_models(self):
         # Each edge must occur twice, once in each direction.

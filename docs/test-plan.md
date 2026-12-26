@@ -33,3 +33,13 @@ For each surface condition, report the number of people who succeeded with both 
 Advance to a larger validation trial only if unaided first-try success improves without a rise in discomfort, spills or bottle damage. If both designs still deform the bottle, test a revised shoulder independently at the same torque.
 
 Before production, validate seal integrity, tamper evidence, food-contact suitability, shelf life and transport. Check cap feeding, capping chuck clearance, resin use, tooling and line speed with the closure supplier. Retain approved sealing requirements throughout.
+
+## 4. Test retention separately
+
+Compare **B** (eight grips, detachable) with **C** (same grip, twin straps). Keep the neck finish, thread, seal, resin, fill, temperature and application settings matched. The tether and associated ring changes are the variable. Use fresh packs for each first opening and record the torque trace alongside the visible motion. Match the test conditions of the A/B trial and analyse these results separately.
+
+For both versions, count a successful first opening when the cap clears the threads unaided and leaves the mouth usable without a regrip. Record the time to clear the threads separately from the time to park C. Count band breakage, accidental detachment, cap spring-back, face contact, spills and failed reseals separately so that a fast twist cannot mask a poor drinking experience.
+
+For C, evaluate both handednesses, different hinge orientations and dry and wet hands. Inspect the ring for upward escape, rubbing and jamming. Check whether the latch still holds while the bottle tilts and whether releasing it makes it hard to align the threads. Record angle and opening force at failure. Repeat opening, parking and closing on dedicated test packs, then inspect both strap roots, verify retention and perform leak tests. Agree cycle counts, pull loads, torque tolerances and seal criteria with the packaging team before testing.
+
+Reject or revise any version that compromises tamper evidence, sealing or retention. Compare first-try success, comfort and opening torque with B before recommending extra tooling. See the [mechanism and design assumptions](tether.md).

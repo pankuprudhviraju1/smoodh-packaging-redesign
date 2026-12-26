@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-VJKfD2v25a6047yFk7yb58sTMPzs0AlwS98+FS8EE/Y='; style-src 'unsafe-inline'; img-src 'self' https://raw.githubusercontent.com/pankuprudhviraju1/smoodh-packaging-redesign/main/design/tether/; connect-src 'self' https://raw.githubusercontent.com/pankuprudhviraju1/smoodh-packaging-redesign/main/models/tether/">
+<title>Twin-strap flip cap · Smoodh concept C</title>
+<style>
+:root { color-scheme: light; --berry:#ad2f52; --ink:#372020; --line:#e5d6d0; --muted:#735959 }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; background:#faf7f2; color:var(--ink); font: 16px/1.5 system-ui,sans-serif }
+main { width:min(1110px,91%); margin:auto; padding:24px 0 32px }
+a { color:var(--berry); text-underline-offset:4px; font-weight:600 }
+a:hover { text-decoration:underline }
+:focus-visible { outline:3px solid var(--berry); outline-offset:3px }
+nav, header, .tools, .controls, ul, nav a, button { display:flex; align-items:center }
+nav, header, .tools { justify-content:space-between; gap:16px }
+nav { padding-bottom:16px; border-bottom:1px solid var(--line); font-size:14px }
+nav a { text-decoration:none; gap:8px }
+nav a:first-child { color:var(--ink) }
+svg { width:18px; height:18px; stroke:currentColor; fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.7 }
+header { margin:32px 0 22px; align-items:flex-end; flex-wrap:wrap }
+small { display:block; text-transform:uppercase; letter-spacing:.17em; font-weight:700; font-size:11px; color:var(--berry) }
+h1 { font: normal clamp(2.2rem,5vw,4rem)/1.08 Georgia,serif; letter-spacing:-.045em; margin:5px 0 0 }
+button { cursor:pointer; font:600 14px system-ui,sans-serif; color:inherit; background:transparent; padding:0 14px; height:42px; min-width:42px; justify-content:center; gap:7px; border:0; border-radius:24px }
+button:hover { background:#f5e5e4 }
+button:disabled { opacity:.4; cursor:default }
+.poses, .controls { display:flex; padding:4px; border-radius:28px; background:#fffaf7; border:1px solid var(--line) }
+.poses button { min-width:104px }
+.poses [aria-pressed=true] { background:var(--berry); color:white }
+figure { margin:0; background:radial-gradient(ellipse at 48% 30%,#fffdfb 5%,#fae9e6 96%); border:1px solid #eedbd5; border-radius:24px; padding:14px }
+.view { position:relative; height:clamp(310px,min(51vh,51vw),550px) }
+canvas, img { display:block; width:100%; height:100%; object-fit:contain; border-radius:12px }
+figure:has(img:not([hidden])) { background:#faf5f1 }
+canvas { cursor:grab; touch-action:none; position:relative }
+canvas:active { cursor:grabbing }
+.view:has(canvas:not([hidden]))::before { content:""; position:absolute; inset:auto 14% 0; height:14%; background:radial-gradient(ellipse, #66353223, transparent 70%) }
+.view.closed::before { margin:0 15% }
+.tools { padding:8px 4px 0 10px; color:var(--muted); font-size:14px }
+.controls { color:var(--ink); flex-shrink:0 }
+.controls button { padding:0 10px }
+.controls button:last-child { padding-right:14px }
+.controls button+button { position:relative }
+.controls button+button::before { content:""; width:1px; height:16px; position:absolute; left:0; background:var(--line) }
+ul { list-style:none; margin:22px 0 12px; padding:0; justify-content:center; gap:10px 28px; flex-wrap:wrap; font-size:14px }
+li { display:flex; align-items:center; gap:8px }
+li::before { content:""; width:11px; height:11px; border-radius:50%; border:1px solid #37202022; background:var(--dot) }
+p { margin:0; text-align:center; font-size:14px; color:var(--muted) }
+@media(max-width:660px) {
+  main { padding-top:16px }
+  header { margin:20px 0 16px }
+  .poses { width:100% }
+  .poses button { flex:1 }
+  figure { padding:7px }
+  .tools { padding:3px 0 6px; flex-direction:column; gap:10px; text-align:center; font-size:13px }
+  .view { height:clamp(244px,72vw,325px) }
+  ul { font-size:13px; gap:8px 16px; margin:18px 0 }
+  nav { font-size:13px; gap:6px }
+  nav a { gap:4px }
+}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Project">
+    <a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Motion demo</a>
+    <a href="https://github.com/pankuprudhviraju1/smoodh-packaging-redesign/tree/main/models/tether">Models on GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </nav>
+  <header>
+    <div><small>Smoodh &nbsp; / &nbsp; Concept C &nbsp; / &nbsp; 3D study</small>
+      <h1>Twin-strap flip cap</h1>
+    </div>
+    <div class="poses" role="group" aria-label="Cap position" hidden>
+      <button aria-pressed="true" data-pose="parked">Parked</button>
+      <button aria-pressed="false" data-pose="closed">Closed</button>
+    </div>
+  </header>
+  <figure>
+    <div class="view">
+      <canvas hidden tabindex="0" aria-describedby="hint"></canvas>
+      <img hidden alt="">
+      <noscript><img src="https://raw.githubusercontent.com/pankuprudhviraju1/smoodh-packaging-redesign/main/design/tether/C-parked.png" alt="Two rose straps connect the parked cap to a collar on the bottle neck."></noscript>
+    </div>
+    <figcaption class="tools">
+      <span id="hint" role="status"></span>
+      <div class="controls" role="group" aria-label="Camera controls" hidden>
+        <button id="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg></button>
+        <button id="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button>
+        <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v6h6M4.5 8a8.5 8.5 0 1 1-.3 7"/></svg>Reset view</button>
+      </div>
+    </figcaption>
+  </figure>
+  <ul aria-label="Model colours">
+    <li style="--dot:#cc4965">Twin straps</li>
+    <li style="--dot:#e99539">Proposed catch</li>
+    <li style="--dot:#bcb2b0">Collar</li>
+    <li style="--dot:#f2e7da">Cap</li>
+    <li style="--dot:#8cbac5">Bottle neck</li>
+  </ul>
+  <p>Independent design study. These two poses illustrate the idea. The straps and catch still need physical testing.</p>
+</main>
+<script>
+'use strict';
+const find = selector => document.querySelector(selector);
+const canvas = find('canvas'), photo = find('img'), hint = find('#hint');
+const gl = canvas.getContext('webgl2', {antialias:true});
+const raw = 'https://raw.githubusercontent.com/pankuprudhviraju1/smoodh-packaging-redesign/main/';
+const local = location.protocol !== 'file:' && location.pathname.includes('/demo/tether/') ? '../../' : raw;
+const settings = {
+  parked: {yaw:0.32, pitch:0.53, center:[0.01765,0.0036,0], size:[0.078,0.051],
+    alt:'Two rose straps connect the parked cap to a collar on the bottle neck.'},
+  closed: {yaw:1.29, pitch:0.39, center:[0,0.0045,0], size:[0.047,0.047],
+    alt:'The closed cap sits over the bottle neck with two rose straps on either side of the amber catch.'}
+};
+let program, pose, parts, yaw, pitch, zoom, drag;
+const cache = new Map();
+
+function shader(type, code) {
+  const result = gl.createShader(type);
+  gl.shaderSource(result, '#version 300 es\n'+code);
+  gl.compileShader(result);
+  if (!gl.getShaderParameter(result, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(result));
+  return result;
+}
+function setup() {
+  const p = gl.createProgram();
+  gl.attachShader(p, shader(gl.VERTEX_SHADER, `
+    layout(location=0) in vec3 position;
+    layout(location=1) in vec3 normal;
+    uniform mat3 rotation;
+    uniform vec3 center, scale;
+    out vec3 n;
+    void main(){
+      n = rotation * normal;
+      gl_Position = vec4(rotation * (position - center) * scale, 1.);
+    }`));
+  gl.attachShader(p, shader(gl.FRAGMENT_SHADER, `
+    precision highp float;
+    in vec3 n;
+    uniform vec4 tint;
+    out vec4 color;
+    void main(){
+      vec3 N = normalize(n) * (gl_FrontFacing ? 1. : -1.);
+      vec3 L = normalize(vec3(-0.6, 0.85, 0.65));
+      float key = max(dot(N,L), 0.);
+      float rim = pow(max(0.,1.-abs(N.z)),3.);
+      float gloss = pow(max(0.,dot(N,normalize(L+vec3(0,0,1)))),42.);
+      vec3 base = pow(tint.rgb,vec3(0.76));
+      vec3 light = vec3(0.65 + N.y*0.095 + key*0.28) + rim * vec3(.10,.09,.08);
+      color = vec4(base * light + gloss * .135, tint.a);
+    }`));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+  gl.useProgram(p);
+  gl.enable(gl.DEPTH_TEST);
+  gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  return p;
+}
+
+// The two supplied GLBs have identity transforms, packed float attributes
+// and 32-bit indices. Each mesh contains one indexed triangle primitive.
+function unpack(bytes) {
+  const header = new DataView(bytes);
+  const start = 20 + header.getUint32(12,true);
+  if (header.getUint32(0,true)!==0x46546c67 || header.getUint32(4,true)!==2 ||
+      header.getUint32(start+4,true)!==0x004e4942) throw Error('Invalid model');
+  const doc = JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,start-20)));
+  function upload(index, target) {
+    const a = doc.accessors[index], v = doc.bufferViews[a.bufferView];
+    gl.bindBuffer(target,gl.createBuffer());
+    gl.bufferData(target,new Uint8Array(bytes,start+8+v.byteOffset,v.byteLength),gl.STATIC_DRAW);
+    return a.count;
+  }
+  return doc.meshes.map(({primitives:[p]}) => {
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    [p.attributes.POSITION,p.attributes.NORMAL].forEach((a,i) => {
+      upload(a,gl.ARRAY_BUFFER);
+      gl.enableVertexAttribArray(i);
+      gl.vertexAttribPointer(i,3,gl.FLOAT,false,0,0);
+    });
+    const count = upload(p.indices,gl.ELEMENT_ARRAY_BUFFER);
+    const tint = doc.materials[p.material].pbrMetallicRoughness.baseColorFactor;
+    return {vao,count,tint};
+  }).sort((a,b)=>b.tint[3]-a.tint[3]);
+}
+async function getModel(name) {
+  for (const root of new Set([local,raw])) {
+    try {
+      const reply = await fetch(root+'models/tether/C-'+name+'.glb',{signal:AbortSignal.timeout(12000)});
+      if (reply.ok) return unpack(await reply.arrayBuffer());
+    } catch { /* Static hosts may only serve the demo folder. */ }
+  }
+  throw Error('Model unavailable');
+}
+
+function draw() {
+  if (!parts || canvas.hidden) return;
+  const density = Math.min(window.devicePixelRatio,2);
+  const w = Math.round(canvas.clientWidth*density), h = Math.round(canvas.clientHeight*density);
+  if (canvas.width!==w || canvas.height!==h) { canvas.width=w; canvas.height=h; }
+  gl.viewport(0,0,w,h);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  const uniform = key => gl.getUniformLocation(program,key);
+  const {center,size} = settings[pose];
+  const c=Math.cos(yaw), s=Math.sin(yaw), u=Math.cos(pitch), v=Math.sin(pitch);
+  // Keep both halves in frame as the long axis of the parked cap tilts up.
+  const projected = 2 * ((center[0]*Math.abs(s)+.017)*Math.abs(v) + .014*u);
+  const step = 2 * zoom * Math.min(w/size[0],h/Math.max(size[1],projected*1.08));
+  gl.uniform3fv(uniform('center'),center);
+  gl.uniform3f(uniform('scale'),step/w,step/h,-16);
+  gl.uniformMatrix3fv(uniform('rotation'),false,[c,-s*v,s*u, 0,u,v, -s,-c*v,c*u]);
+  for (const {vao,count,tint} of parts) {
+    gl.bindVertexArray(vao);
+    gl.uniform4fv(uniform('tint'),tint);
+    const render = () => gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0);
+    if (tint[3]===1) render();
+    else {
+      // Draw the far and near sides of the translucent neck separately.
+      gl.enable(gl.BLEND);
+      gl.enable(gl.CULL_FACE);
+      gl.cullFace(gl.FRONT); render();
+      gl.cullFace(gl.BACK); render();
+      gl.disable(gl.CULL_FACE);
+      gl.disable(gl.BLEND);
+    }
+  }
+}
+function reset() {
+  ({yaw,pitch} = settings[pose]);
+  magnify(1);
+}
+function magnify(factor) {
+  zoom = Math.max(.65,Math.min(2.5,factor));
+  find('#out').disabled = zoom===.65;
+  find('#in').disabled = zoom===2.5;
+  draw();
+}
+function rotate(x,y) {
+  yaw -= x;
+  pitch = Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+y));
+  draw();
+}
+
+function still() {
+  parts = null;
+  canvas.hidden = find('.controls').hidden = true;
+  photo.alt = settings[pose].alt;
+  photo.src = local+'design/tether/C-'+pose+'.png';
+  photo.hidden = false;
+  hint.textContent = 'Showing a still image. Interactive 3D is unavailable.';
+}
+photo.onerror = () => {
+  if (!photo.src.startsWith(raw)) photo.src = raw+'design/tether/C-'+pose+'.png';
+  else hint.textContent = 'Preview unavailable. Open the model files on GitHub.';
+};
+async function show(name) {
+  pose = name;
+  drag = parts = null;
+  find('.view').classList.toggle('closed',name==='closed');
+  for (const button of document.querySelectorAll('[data-pose]')) {
+    button.setAttribute('aria-pressed',button.dataset.pose===name);
+  }
+  if (!program) return still();
+  canvas.hidden = photo.hidden = find('.controls').hidden = true;
+  hint.textContent = 'Loading the '+name+' model…';
+  try {
+    if (!cache.has(name)) cache.set(name,getModel(name));
+    const model = await cache.get(name);
+    if (pose!==name || !program) return;
+    parts = model;
+    canvas.setAttribute('aria-label',settings[pose].alt);
+    hint.textContent = 'Drag to rotate or use the arrow keys.';
+    canvas.hidden = find('.controls').hidden = false;
+    reset();
+  } catch {
+    cache.delete(name);
+    if (name===pose) still();
+  }
+}
+canvas.onpointerdown = e => {
+  if (!e.isPrimary || e.button!==0) return;
+  canvas.setPointerCapture(e.pointerId);
+  drag = e;
+};
+canvas.onpointermove = e => {
+  if (!drag || e.pointerId!==drag.pointerId) return;
+  const speed = Math.PI/Math.min(canvas.clientWidth,canvas.clientHeight);
+  rotate((e.clientX-drag.clientX)*speed,(e.clientY-drag.clientY)*speed);
+  drag = e;
+};
+canvas.onlostpointercapture = () => { drag=null; };
+canvas.onkeydown = e => {
+  const move = {ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key];
+  if (move) { e.preventDefault(); rotate(...move); }
+};
+find('#out').onclick = () => magnify(zoom/1.2);
+find('#in').onclick = () => magnify(zoom*1.2);
+find('#reset').onclick = reset;
+find('.poses').hidden = false;
+for (const b of document.querySelectorAll('[data-pose]')) b.onclick = () => show(b.dataset.pose);
+canvas.addEventListener('webglcontextlost',()=>{ program=null; still(); });
+window.addEventListener('resize',draw);
+try { if (gl) program=setup(); } catch { program=null; }
+show('parked');
+</script>
+</body>
+</html>

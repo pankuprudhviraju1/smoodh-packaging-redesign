@@ -7,3 +7,4 @@ demo/index.html -text
 *.pdf binary
 # Preserve the hosted HTML export byte for byte, including its internal styles.
 demo/index.html linguist-generated=true -whitespace
+*.glb binary

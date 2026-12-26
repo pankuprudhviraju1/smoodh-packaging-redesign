@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://raw.githubusercontent.com/pankuprudhviraju1/smoodh-packaging-redesign/main/design/tether/; script-src 'sha256-SXUXjR5C1+/M8ApAk9GtGVayKYHxzDRaQA4QI3ZH/Ew='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Explore an independent twin-strap cap concept for the Smoodh 150 mL bottle. Twist, flip and park the lid while the lower ring stays in place.">
+<title>Smoodh · The tethered cap</title>
+<style>
+:root{--paper:#faf7f2;--ink:#382020;--red:#a5284b;--pale:#f6d5d9;--line:#dfd5ce;--secondary:#6c5855;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--red)}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a4284a;outline-offset:4px}
+svg{display:block} [hidden]{display:none!important}
+header,main,footer{width:min(1210px,90%);margin:auto}
+header,nav,.brand,.links,.toolbar,.playbar,.toggle,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:87px;border-bottom:1px solid var(--line)}
+.brand{gap:12px;letter-spacing:-.04em;font-size:22px;font-weight:760}
+.brand svg{width:38px;height:38px}
+.brand span{font:500 14px/1 system-ui;letter-spacing:0;border-left:1px solid #cbbcb7;padding:2px 0 2px 15px;color:var(--secondary)}
+nav{gap:28px}nav a,.links a{display:flex;align-items:center;gap:7px;text-decoration:none;font-weight:580;font-size:14px}
+nav svg{width:19px}
+.hero{display:grid;grid-template-columns:42fr 58fr;gap:5%;align-items:center;margin:clamp(38px,5.2vw,76px) 0 52px}
+.kicker,.specName,.stepNo,.angle{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.09em}
+.kicker{color:var(--red);display:flex;gap:11px;align-items:center}
+.kicker:before{content:"";width:25px;border-top:2px solid}
+h1,h2,p,figure{margin:0}
+h1{font:normal clamp(47px,5.05vw,69px)/1.01 Georgia,"Times New Roman",serif;letter-spacing:-.054em;margin:21px 0 22px}
+h1 em{color:var(--red);font-weight:400}
+.intro{font-size:clamp(16px,1.4vw,18px);line-height:1.53;max-width:435px;color:var(--secondary);text-wrap:pretty}
+.steps{margin-top:28px;border-top:1px solid var(--line);max-width:450px}
+.step{display:flex;align-items:center;gap:17px;width:100%;border-bottom:1px solid var(--line);text-align:left;padding:15px 0}
+.stepNo{display:grid;place-items:center;color:var(--secondary);background:#eee7df;width:34px;flex-shrink:0;height:34px;border-radius:50%;letter-spacing:0}
+.step b{font-size:17px;letter-spacing:-.018em}
+.step small{display:block;line-height:1.36;font-size:14px;font-weight:400;color:var(--secondary);margin-top:3px}
+.step[aria-pressed=true] .stepNo,.step:hover .stepNo{background:var(--red);color:white}
+.step[aria-pressed=true] b,.step:hover b{color:var(--red)}
+.stage{border-radius:28px;overflow:hidden;border:1px solid #edd2cc;box-shadow:0 12px 35px -24px #71384230;background:radial-gradient(ellipse at 35% 60%,#fff2e6,#f8dcd7 74%,#f5d3cf)}
+.toolbar{justify-content:space-between;padding:20px 22px 0;gap:6px}
+.toggle{background:#fffbf785;border-radius:40px;padding:4px;gap:2px}
+.toggle button{font-size:13px;font-weight:600;border-radius:30px;padding:8px 15px;white-space:nowrap}
+.toggle button[aria-pressed=true]{color:white;background:var(--ink)}
+.angle{color:#7f3841;font-size:13px;letter-spacing:.04em}
+#art,#photo{width:100%;aspect-ratio:640/440}
+#photo{position:relative;margin-top:10px;background:#fdfdfc}
+#photo img{width:100%;height:100%;display:block;position:absolute;object-fit:cover;object-position:50% 34%}
+#photo a{position:absolute;bottom:15px;right:18px;border-radius:28px;padding:8px 15px;background:#fffdf9ed;font-size:13px;font-weight:600}
+#art text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+.playbar{position:relative;background:#fffaf6;min-height:82px;padding:14px 22px;gap:18px}
+#play{color:white;background:var(--red);display:grid;place-items:center;border-radius:50%;width:44px;height:44px;flex-shrink:0}
+#play:hover{background:var(--ink)}
+#play svg{width:19px;height:19px;fill:currentColor}
+.track{position:relative;flex:1;min-width:0;padding-top:5px}
+#travel{display:block;appearance:none;width:100%;height:5px;border-radius:10px;background:linear-gradient(90deg,var(--red) var(--position,100%),#e5d9d1 var(--position,100%));margin:8px 0 3px}
+#travel::-webkit-slider-thumb{appearance:none;background:var(--red);border:3px solid #fff;width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1px #bc6276}
+#travel::-moz-range-thumb{background:var(--red);border:3px solid #fff;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px #bc6276}
+.marks{display:flex;justify-content:space-between;margin-top:7px}
+.marks button{font-size:12px;color:var(--secondary);padding:4px 0 0;font-weight:550}
+.marks button:hover,.marks button[aria-current=true]{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+#photoNote{background:#fffaf6;color:var(--secondary);padding:17px 22px;font-size:14px;min-height:72px}
+.links{gap:24px;margin-top:16px;justify-content:center}
+.links a{font-size:13px}.links svg{width:16px}
+.notes{border-top:1px solid var(--line);padding:31px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:4.8%}
+.notes h2{font-size:18px;line-height:1.3;letter-spacing:-.025em;margin:9px 0 7px}
+.notes p,footer{font-size:14px;color:var(--secondary);text-wrap:pretty}
+.specName{color:var(--red);font-size:11px}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;gap:14px;flex-wrap:wrap}
+@media(max-width:1000px){.hero{gap:3.2%;grid-template-columns:43fr 57fr}h1{font-size:4.95vw}.step{gap:10px;padding:12px 0}.step small{font-size:13px}.intro{font-size:15px}.toolbar{padding:15px 14px 0}.toggle button{padding:7px 10px}.step b{font-size:16px}.links{gap:16px}}
+@media(max-width:780px){header,main,footer{width:min(92%,580px)}header{height:69px}.brand{gap:8px;font-size:20px}.brand span{display:none}.brand svg{width:31px}nav{gap:14px}nav a{font-size:13px}.hero{display:flex;flex-direction:column;align-items:stretch;gap:22px;margin:30px 0 28px}.copy{display:contents}h1{font-size:clamp(38px,10.3vw,57px);margin:12px 0 14px}.intro{max-width:none;font-size:16px}.steps{order:3;margin:0;max-width:none}.notes{grid-template-columns:auto;gap:22px;padding:26px 0}.notes h2{margin:4px 0}.stage{border-radius:19px}.playbar{padding:11px 15px;gap:14px;min-height:71px}.angle{font-size:11px}.toggle button{font-size:12px}.step{gap:16px}.step small{font-size:14px}.links a{font-size:13px}.kicker{font-size:11px}.links{gap:22px}footer{font-size:13px}}
+@media(max-width:420px){.hide-small{display:none}.toggle button{padding:6px 9px;font-size:11px}.toolbar{padding:12px 10px 0}.links{gap:14px}.links a{font-size:12px}nav{gap:11px}nav a{font-size:12px}.marks button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <path fill="#a5284b" d="M14 4Q20 -3 26 4Q36 4 36 14Q43 20 36 26Q36 36 26 36Q20 43 14 36Q4 36 4 26Q-3 20 4 14Q4 4 14 4Z"/>
+      <path d="M28.5 22a9 9 0 1 1-2-8m-6 .5 7 .5-.3-7" stroke="#fff5ea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+    Smoodh <span>Closure study</span>
+  </div>
+  <nav aria-label="Project">
+    <a href="../">Grip comparison ↗</a>
+    <a aria-label="View project on GitHub" href="https://github.com/pankuprudhviraju1/smoodh-packaging-redesign">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+      <span class="hide-small">GitHub</span>
+    </a>
+  </nav>
+</header>
+<main>
+<section class="hero" aria-label="Tethered cap concept">
+  <div class="copy">
+    <div>
+      <div class="kicker">Concept C &nbsp; / &nbsp; Chocolate · 150 mL</div>
+      <h1>Twist it open.<br><em>Keep it attached.</em></h1>
+      <p class="intro">Two flexible straps connect the eight-grip cap to its lower ring. The idea is to keep the lid clear of your face while you drink, with no loose cap to hold.</p>
+    </div>
+    <div class="steps" aria-label="Opening steps">
+      <button class="step" data-at="34"><span class="stepNo">01</span><span><b>Twist clear</b><small>The thin links break. The lower ring turns with the cap so the two straps can lift without winding up.</small></span></button>
+      <button class="step" data-at="66"><span class="stepNo">02</span><span><b>Flip back</b><small>The straps bend together while the lower ring stays under the bottle’s neck bead.</small></span></button>
+      <button class="step" data-at="100" aria-pressed="true"><span class="stepNo">03</span><span><b>Lock at 180°</b><small>A small catch would hold the cap open. Lift it free, flip it back and twist to reclose.</small></span></button>
+    </div>
+  </div>
+  <figure>
+    <div class="stage">
+      <div class="toolbar">
+        <div class="toggle" aria-label="View">
+          <button id="motion" aria-pressed="true">Mechanism</button>
+          <button id="reference" aria-pressed="false">Bottle mockup</button>
+        </div>
+        <output class="angle" id="readout" for="travel" aria-live="off">180° · Parked</output>
+      </div>
+      <svg id="art" viewBox="0 0 640 440" role="img" aria-labelledby="artTitle artDesc">
+        <title id="artTitle">Twin-strap opening sequence</title>
+        <desc id="artDesc">Side view of the capped bottle. Two highlighted rose straps join the cap to a white retention ring. An amber mark shows the proposed locking catch.</desc>
+        <defs>
+          <linearGradient id="body">
+            <stop stop-color="#321515"/><stop offset=".12" stop-color="#673831"/><stop offset=".3" stop-color="#8c5345"/><stop offset=".54" stop-color="#562520"/><stop offset=".9" stop-color="#321617"/><stop offset="1" stop-color="#592a24"/>
+          </linearGradient>
+          <linearGradient id="clear">
+            <stop stop-color="#8f6b64"/><stop offset=".05" stop-color="#efd7c5"/><stop offset=".1" stop-color="#fff6ea"/><stop offset=".18" stop-color="#dcc6b8"/><stop offset=".34" stop-color="#fffdf5"/><stop offset=".7" stop-color="#d2bcb2"/><stop offset=".85" stop-color="#fff8ed"/><stop offset=".94" stop-color="#c7a89e"/><stop offset="1" stop-color="#91706b"/>
+          </linearGradient>
+          <linearGradient id="thread" x1="0" x2="0" y2="1">
+            <stop stop-color="#fffcf4"/><stop offset=".35" stop-color="#edd7c7"/><stop offset=".76" stop-color="#bb9b8c"/><stop offset="1" stop-color="#9c7566"/>
+          </linearGradient>
+          <linearGradient id="ivory">
+            <stop stop-color="#cfbcb3"/><stop offset=".08" stop-color="#f6efe5"/><stop offset=".23" stop-color="#fffef9"/><stop offset=".49" stop-color="#f7f2e9"/><stop offset=".76" stop-color="#e0d7cf"/><stop offset=".93" stop-color="#c7b9b2"/><stop offset="1" stop-color="#eee5d8"/>
+          </linearGradient>
+          <linearGradient id="grip">
+            <stop stop-color="#a9978b" stop-opacity=".44"/><stop offset=".07" stop-color="#fffcf6" stop-opacity=".25"/><stop offset=".5" stop-color="#fffdf6" stop-opacity=".6"/><stop offset=".86" stop-color="#f0e7db" stop-opacity=".2"/><stop offset="1" stop-color="#988374" stop-opacity=".45"/>
+          </linearGradient>
+          <linearGradient id="strap" x1="0" x2="0" y2="1">
+            <stop stop-color="#ed8094"/><stop offset=".46" stop-color="#d45170"/><stop offset="1" stop-color="#af294f"/>
+          </linearGradient>
+          <clipPath id="sleeve"><path d="M134 327Q218 341 302 327C310 367 363 389 374 455H62C73 389 126 367 134 327Z"/></clipPath>
+          <clipPath id="capFace"><rect x="-201" y="-79" width="198" height="69" rx="8"/></clipPath>
+          <pattern id="ribs" patternUnits="userSpaceOnUse" width="50" height="75" y="-81">
+            <rect width="50" height="75" fill="url(#grip)" rx="6"/>
+            <g stroke-linecap="round" fill="none">
+              <path d="M17 10v54M26 8v58M35 10v54" stroke="#9f8d85" stroke-opacity=".45" stroke-width="4"/>
+              <path d="M15 10v53M24 8v57M33 10v53" stroke="#fffef8" stroke-width="4"/>
+            </g>
+          </pattern>
+          <pattern id="dots" patternUnits="userSpaceOnUse" width="19" height="19"><circle cx="1" cy="1" r="1" fill="#b48477" opacity=".25"/></pattern>
+          <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#a5284b"/></marker>
+        </defs>
+        <rect x="16" y="12" width="608" height="413" fill="url(#dots)"/>
+        <g id="swing" fill="none" stroke="#a5284b" stroke-width="2" stroke-dasharray="5 6" marker-end="url(#arrow)">
+          <path d="M118 146C186 -13 506 -12 580 178"/>
+        </g>
+        <!-- The transparent neck, moulded threads and support flange stay fixed. -->
+        <g stroke="#987269" stroke-width="1.3">
+          <path d="M139 192Q139 185 146 185H290Q297 185 297 192V317L306 344H130L139 317Z" fill="url(#clear)"/>
+          <path d="M148 193V318M288 193V319" fill="none" stroke="#966459" opacity=".45"/>
+          <path d="M154 194V311M264 194V311" fill="none" stroke="#fff" stroke-width="6" opacity=".45"/>
+          <ellipse cx="218" cy="189" rx="78" ry="9" fill="#fff1e3"/>
+          <ellipse cx="218" cy="189" rx="70" ry="5.8" fill="#9b7362"/>
+          <g fill="url(#thread)">
+            <path d="M139 207Q208 215 286 198Q292 196 294 202C267 216 188 224 136 217Q126 211 139 207Z"/>
+            <path d="M138 232C186 239 251 229 297 213Q305 215 301 222Q228 249 137 242Q126 238 138 232Z"/>
+            <path d="M139 250C199 260 259 249 298 237Q306 239 300 246Q239 269 137 260Q127 254 139 250Z"/>
+            <rect x="124" y="290" width="188" height="12" rx="6"/>
+          </g>
+          <rect x="111" y="296" width="214" height="11" rx="5.5" fill="url(#clear)"/>
+        </g>
+        <g clip-path="url(#sleeve)">
+          <rect x="51" y="315" width="334" height="145" fill="url(#body)"/>
+          <path d="M232 327L243 376Q246 395 268 395H345L327 325Z" fill="#eca4ae"/>
+          <text x="249" y="383" fill="#451d1b" font-size="36" font-weight="900" letter-spacing="-2">₹20</text>
+          <text x="93" y="440" fill="#f9bec7" font-size="107" font-weight="1000" letter-spacing="-8" transform="rotate(-75 157 397)">DH</text>
+          <text x="216" y="425" fill="#fff2e8" font-size="24" font-weight="850" letter-spacing="-1">Chocolate</text>
+          <path d="M136 335C126 377 86 398 81 452" fill="none" stroke="#ffa587" stroke-width="6" opacity=".2"/>
+        </g>
+        <path d="M134 327Q218 341 302 327" fill="none" stroke="#7b473a" stroke-width="3"/>
+        <path id="backBand" fill="none" stroke="#a32950" stroke-width="14" stroke-linecap="round"/>
+        <rect x="122" y="265" width="192" height="28" rx="5" fill="url(#ivory)" stroke="#b19a90" stroke-width="1.3"/>
+        <path d="M129 269H306" stroke="#fffdf6" stroke-width="2"/>
+        <path id="ringMark" stroke="#b3a29a" stroke-width="3" d="M258 272v13" opacity=".55"/>
+        <path id="bridges" d="M135 269v-12m24 12v-12m24 12v-12m24 12v-12m24 12v-12m24 12v-12" stroke="#ddd4c8" stroke-width="5"/>
+        <path d="M312 282H330V276" fill="none" stroke="#be6f17" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+        <g id="cap" transform="translate(346 260) rotate(180)">
+          <path d="M-202 -5Q-205 -6 -204 -17L-204 -73Q-203 -91 -186 -92H-18Q-1 -91 0 -73V-16Q0 -7 -4 -5Z" fill="url(#ivory)" stroke="#a99286" stroke-width="1.5"/>
+          <path d="M-193 -82Q-189 -87 -178 -87H-25Q-15 -87 -11 -82" fill="none" stroke="#fffef8" stroke-width="3"/>
+          <g clip-path="url(#capFace)"><rect x="-201" y="-79" width="198" height="69" fill="url(#ribs)"/></g>
+          <rect x="-199" y="-9" width="194" height="10" rx="4" stroke="#b29d93" stroke-width="1.2" fill="url(#ivory)"/>
+          <ellipse id="inner" cx="-102" cy="0" rx="95" ry="7" fill="#fdfbf5" stroke="#baa697" stroke-width="1.3"/>
+          <ellipse id="hole" cx="-102" cy=".3" rx="85" ry="4.8" fill="#c9bdb3"/>
+          <path d="M-4 -18H9L13 -12" fill="none" stroke="#e99124" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <path id="frontBandEdge" fill="none" stroke="#ae2851" stroke-width="17" stroke-linecap="round"/>
+        <path id="frontBand" fill="none" stroke="url(#strap)" stroke-width="14" stroke-linecap="round"/>
+        <path id="glint" fill="none" stroke="#ffa6ac" stroke-width="2" transform="translate(0 -4)" stroke-linecap="round"/>
+        <g id="locked">
+          <g stroke="#aa5d12" stroke-linecap="round" stroke-width="2.6"><path d="M324 298l-3 8m13-8 2 9m7-13 6 6"/></g>
+          <g fill="none" stroke="#7d4143" stroke-width="1.5">
+            <path d="M334 220L392 162H419"/><path d="M336 283L406 388H435"/>
+          </g>
+          <circle cx="334" cy="220" r="4.5" fill="#a5284b"/><circle cx="336" cy="283" r="4.5" fill="#b25f14"/>
+          <g font-size="19" fill="#582a32" font-weight="620"><text x="429" y="168">Two straps</text><text x="445" y="395">Locking catch</text></g>
+        </g>
+        <g id="other" fill="#582a32" font-weight="600" font-size="20">
+          <path d="M245 280L258 311H370L413 344H441" fill="none" stroke="#744143" stroke-width="1.5"/><circle cx="245" cy="280" r="4" fill="#a5284b"/>
+          <text x="450" y="351">Lower ring</text>
+        </g>
+      </svg>
+      <div id="photo" hidden>
+        <img id="closeup" alt="Concept illustration of a white, finely ribbed cap joined to the lower ring on a Smoodh bottle by two white straps.">
+        <a href="https://github.com/pankuprudhviraju1/smoodh-packaging-redesign/blob/main/design/tether/closeup.png">Full image ↗</a>
+      </div>
+      <div class="playbar" id="controls">
+        <button id="play" aria-label="Replay opening" title="Replay opening">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M5 2 22 12 5 22Z"/></svg>
+        </button>
+        <div class="track">
+          <input type="range" id="travel" min="0" max="100" value="100" step="1" aria-label="Opening progress">
+          <div class="marks">
+            <button data-at="0">Sealed</button><button data-at="34">Twist</button><button data-at="66">Flip</button><button data-at="100">Park</button>
+          </div>
+        </div>
+      </div>
+      <p id="photoNote" hidden>The reference mockup shows the tether in white on a finely ribbed cap. The moving illustration combines that hinge idea with the eight-grip design.</p>
+    </div>
+    <figcaption class="links">
+      <a id="inspect" href="./inspect.html">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 1 18 5.5V15L10 19 2 15V5.5ZM2 5.5 10 10 18 5.5M10 10V19"/></svg>
+        Inspect in 3D
+      </a>
+      <a href="https://github.com/pankuprudhviraju1/smoodh-packaging-redesign/blob/main/pitch/Smoodh-Cap-Visual-Pitch.pdf">View pitch PDF ↗</a>
+    </figcaption>
+  </figure>
+</section>
+<section class="notes" aria-label="Design and testing notes">
+  <div><div class="specName">Construction</div><h2>One moulded piece</h2><p>Cap, flexible bands and ring share one moulding. Rose highlights the straps and amber marks the proposed catch.</p></div>
+  <div><div class="specName">Living hinge</div><h2>15–20% of the rim</h2><p>Each strap joins the rim across 31.5° in this study. Together they cover 63°, or 17.5% of the circle, excluding the gap between them.</p></div>
+  <div><div class="specName">Next test</div><h2>Can it still open easily?</h2><p>The motion is illustrative. A prototype must clear the threads, hold at 180° and reseal without adding excessive resistance. <a href="https://github.com/pankuprudhviraju1/smoodh-packaging-redesign/blob/main/docs/tether.md">Test details ↗</a></p></div>
+</section>
+</main>
+<footer><span>Independent design concept. No affiliation with Parle Agro.</span><a href="../">Compare the original grips ↗</a></footer>
+<noscript>Enable JavaScript to move the cap, or open the linked proposal to see the static concept.</noscript>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+if (location.pathname.endsWith('/tether')) byId('inspect').href = 'tether/inspect.html';
+const travel = byId('travel'), play = byId('play');
+const stops = [...document.querySelectorAll('[data-at]')];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = v => Math.max(0, Math.min(1, v));
+const smooth = v => (v = clamp(v), v*v*(3-2*v));
+const attr = (id, key, value) => byId(id).setAttribute(key, value);
+let frame = 0, current = 100;
+
+// This side elevation interpolates poses. Strap paths are visual guides,
+// and neither their arc lengths nor the thread lead represent measured travel.
+function draw(progress) {
+  current = progress;
+  const lift = smooth(progress/34);
+  const flip = clamp((progress-34)/64);
+  const angle = flip*180, rad = Math.PI*flip;
+  const x = 320 + 26*smooth(flip*2);
+  const y = 260 - 89*lift*(1-smooth(flip*2.45));
+  attr('cap', 'transform', 'translate('+x+' '+y+') rotate('+angle+')');
+  attr('ribs','patternTransform','translate('+(-150*lift)+' 0)');
+  attr('ringMark','transform','translate('+(-125*lift)+' 0)');
+  attr('bridges','opacity',1-smooth(progress/5));
+  attr('inner','opacity',smooth((flip-.52)*4));
+  attr('hole','opacity',smooth((flip-.52)*4));
+
+  // Project the near and far roots separately, keeping each end on the cap rim.
+  function band(offset, base, rise) {
+    const ex = x-offset*Math.cos(rad), ey = y-offset*Math.sin(rad);
+    const start = 269 + (offset>20 ? 4 : 0);
+    const bow = Math.sin(Math.PI*flip);
+    const peak = Math.min(ey,start) - rise*flip;
+    return 'M'+base+' '+start+' C'+(base+12*flip+bow*22)+' '+(peak+16*(1-flip))+
+      ' '+(ex-12*flip+bow*19)+' '+peak+' '+ex+' '+ey;
+  }
+  attr('backBand','d',band(10,310,60));
+  const near = band(34,286,34);
+  for (const id of ['frontBandEdge','frontBand','glint']) attr(id,'d',near);
+  const parked = progress>=99.5;
+  attr('locked','opacity',parked?1:0);
+  attr('other','opacity',progress<70?1:0);
+  attr('swing','opacity',progress<6 || parked ? .7 : 0);
+  const status = progress<1 ? 'Sealed' : progress<33 ? 'Twisting' : progress<=34 ? 'Threads clear' :
+    Math.round(angle)+'° · '+(parked?'Parked':'Flipping');
+  byId('readout').textContent = status;
+  travel.value = Math.round(progress);
+  travel.setAttribute('aria-valuetext',status);
+  travel.style.setProperty('--position',progress+'%');
+  const active = progress<1 ? 0 : progress<=34 ? 34 : progress<98 ? 66 : 100;
+  for (const el of stops) el.setAttribute(el.classList.contains('step')?'aria-pressed':'aria-current',String(Number(el.dataset.at)===active));
+}
+
+function playing(isPlaying) {
+  const label = isPlaying?'Pause opening':current>=99.5?'Replay opening':'Play opening';
+  play.setAttribute('aria-label',label);
+  play.title = label;
+  attr('playIcon','d',isPlaying?'M4 3H10V21H4ZM14 3H20V21H14Z':'M5 2 22 12 5 22Z');
+}
+function pause() {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  playing(false);
+}
+function move(end, autoplay) {
+  pause();
+  const start = current;
+  if (start===end || (!autoplay && reduced.matches)) { draw(end); playing(false); return; }
+  const duration = Math.abs(end-start)*(autoplay ? 43 : 10);
+  const begin = performance.now();
+  function tick(now) {
+    const t = clamp((now-begin)/duration);
+    draw(start+(end-start)*(autoplay?t:smooth(t)));
+    if (t<1) frame = requestAnimationFrame(tick);
+    else pause();
+  }
+  playing(true);
+  frame = requestAnimationFrame(tick);
+}
+function showPhoto(on) {
+  pause();
+  if (on && !byId('closeup').hasAttribute('src')) byId('closeup').src =
+    'https://raw.githubusercontent.com/pankuprudhviraju1/smoodh-packaging-redesign/main/design/tether/closeup.png';
+  for (const id of ['art','controls','readout']) byId(id).toggleAttribute('hidden',on);
+  for (const id of ['photo','photoNote']) byId(id).hidden = !on;
+  attr('motion','aria-pressed',!on);
+  attr('reference','aria-pressed',on);
+}
+byId('closeup').onerror = () => {
+  byId('photoNote').textContent = 'The close-up could not load. Open the full image on GitHub or return to the mechanism.';
+};
+byId('motion').onclick = () => showPhoto(false);
+byId('reference').onclick = () => showPhoto(true);
+travel.oninput = () => { pause(); draw(Number(travel.value)); playing(false); };
+for (const step of stops) step.onclick = () => { showPhoto(false); move(Number(step.dataset.at),false); };
+play.onclick = () => {
+  if (frame) return pause();
+  if (current>=99.5) draw(0);
+  move(100,true);
+};
+document.addEventListener('visibilitychange',()=>{ if (document.hidden) pause(); });
+draw(100);
+playing(false);
+</script>
+</body>
+</html>

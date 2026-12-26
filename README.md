@@ -2,11 +2,25 @@
 
 **Can the cap turn before the bottle twists?** An independent study of the first turn on a [150 mL Smoodh Chocolate bottle](https://www.parleagro.com/brand/16).
 
-**[Try the live demo](https://smoodh-cap-comparison.vercel.app/)** · [Read the illustrated proposal](pitch/Smoodh-Cap-Visual-Pitch.pdf) · [Download both 3D models](https://github.com/pankuprudhviraju1/smoodh-packaging-redesign/raw/main/models/Smoodh-Grip-Samples.zip)
+**[Open the tethered cap](https://smoodh-cap-comparison.vercel.app/tether/)** · [Rotate it in 3D](https://smoodh-cap-comparison.vercel.app/tether/inspect.html) · [Compare the grips](https://smoodh-cap-comparison.vercel.app/) · [Read the four-page pitch](pitch/Smoodh-Cap-Visual-Pitch.pdf)
+
+The original idea was to help the fingers grip the lid. The latest version adds a way to keep it with the bottle once it opens. Each change needs its own test.
 
 <a href="https://smoodh-cap-comparison.vercel.app/"><img src="design/mockups/Smoodh-Cap-Comparison.png" width="720" alt="Two Smoodh Chocolate bottles. The current cap has fine vertical ridges. The proposed white cap has eight rounded grips and a raised opening arrow."></a>
 
 *AI-generated comparison based on my bottle photos and the cap models. The proposed cap has yet to be manufactured or tested.*
+
+## Concept C · The cap stays attached
+
+<a href="https://smoodh-cap-comparison.vercel.app/tether/inspect.html"><img src="design/tether/C-parked.png" width="680" alt="The cap flipped fully to the right of the neck. Rose bands join it to the lower ring and the amber marker locates the proposed catch."></a>
+
+**Twist → flip → park.** Mould the eight-grip cap, two flexible straps and the lower retention ring in one piece. The thin tamper links break on first opening. The ring can turn under the neck bead while both thicker straps stay joined. Once the threads clear, the straps form a dual-band living hinge. A catch between the straps would hold the cap back at **180°** while drinking.
+
+The proposed roots together cover **15–20% of the rim**. This model uses 17.5% total, or 31.5° per strap. The colours highlight the separate functions of a single moulding. The biggest unknown is how to give the straps enough slack to lift clear without making the first twist harder. The [mechanism notes](docs/tether.md) explain the geometry and how to test it.
+
+[See the tether on the bottle](design/tether/closeup.png) · [Compare closed and parked views](models/tether/) · [Read the B/C test plan](docs/test-plan.md#4-test-retention-separately)
+
+The supplied bottle mockup shows a round cap partway through opening. The 3D study combines its tether with the eight-grip exterior. Retention, the locking angle, the seal and any reduction in litter remain unverified.
 
 ## Where the idea came from
 
@@ -21,7 +35,7 @@ That experience raised two questions. **How much torque does the cap need to rel
 
 These are three views of one consumer experience. The photos establish neither a production defect nor how common the problem is. They also cannot tell us the cap’s original tightness. [Browse all 12 photographs and the evidence notes](evidence/README.md).
 
-## The design hypothesis
+## Concepts A and B · Testing grip
 
 Give fingertips a surface to push against by changing the outside of the cap. Start with the same neck, thread profile, seal and tamper band in a functional trial. That keeps the grip change separate from any change in opening resistance.
 
@@ -60,28 +74,31 @@ The proposed pilot pairs a torque test across three production batches with a ra
 
 | Resource | What it contains |
 | --- | --- |
-| [Live demo](https://smoodh-cap-comparison.vercel.app/) | Move the slider from closed to lifted off. Watch the band remain on the neck. The motion is schematic. |
-| [Demo source](demo/) | Standalone HTML, the editable SVG and JavaScript fragment, and local preview instructions. |
+| [Tether demo](https://smoodh-cap-comparison.vercel.app/tether/) | Move between sealed, lifted, flipped and parked positions. Switch to the close-up bottle illustration. |
+| [3D viewer](https://smoodh-cap-comparison.vercel.app/tether/inspect.html) | Inspect the two illustrated poses of the [one-piece tether](models/tether/). |
+| [Grip comparison](https://smoodh-cap-comparison.vercel.app/) | Move the slider from closed to lifted off. Watch the band remain on the neck. The motion is schematic. |
+| [Demo source](demo/) | Static pages, the SVG and JavaScript source, and local preview instructions. |
 | [Evidence](evidence/) | Full-resolution JPEG copies with camera and location metadata removed, plus detail crops. |
-| [Models](models/) | Printable STL files, the [print guide](models/print-guide.txt) and the [model generator](models/generate.cjs). |
-| [Pitch materials](pitch/) | [Three-page visual pitch](pitch/Smoodh-Cap-Visual-Pitch.pdf), [two-page technical brief](pitch/Smoodh-Cap-Proposal.pdf) and [sample outreach](pitch/outreach.md). |
+| [Models](models/) | [Printable grip samples (ZIP)](models/Smoodh-Grip-Samples.zip), the [print guide](models/print-guide.txt) and the [model generator](models/generate.cjs). |
+| [Pitch materials](pitch/) | [Four-page visual pitch](pitch/Smoodh-Cap-Visual-Pitch.pdf), [two-page technical brief](pitch/Smoodh-Cap-Proposal.pdf) and [sample outreach](pitch/outreach.md). |
 | [Testing](docs/test-plan.md) | Proposed measurements, comparison method and decision criteria. |
 
 ### Run locally
 
-The standalone demo runs in a browser. From the repository root, start a local server with Python 3.
+Both demos run in a browser. From the repository root, start a local server with Python 3.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory demo
 ```
 
-Open [localhost on port 8000](http://127.0.0.1:8000/). No API key, database or build step is needed.
+Open the [tether demo](http://127.0.0.1:8000/tether/) or the [grip comparison](http://127.0.0.1:8000/). The motion diagram works offline. The bottle mockup and 3D assets use the public GitHub files in this setup. No API key, database or build step is needed.
 
 To check the exported demo and the 3D files, run the following from the repository root using Python 3 and Node.js 22.2 or later.
 
 ```sh
 python3 tests/verify.py
 node models/generate.cjs --check
+(cd models/tether && node generate-tether.cjs --check)
 ```
 
 **Printing** — The STL files are solid grip samples. They have no threads, seal or tamper band. Use them for tactile comparisons only. Keep them away from food and small children. The ring in the renders illustrates how the design could sit on the bottle.

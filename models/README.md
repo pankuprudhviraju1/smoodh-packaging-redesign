@@ -19,3 +19,7 @@ The previews use a denser mesh and include a lower ring for context. Rendered pi
 | B · Eight grips | 33.6 mm | 14.16 mm | 104,544 |
 
 The proposed cap has a 15 mm base radius, eight lobes that add up to 1.56 mm and three ribs per lobe that add up to another 0.24 mm. These values are design choices. The source photographs do not establish the production dimensions.
+
+## Tethered cap
+
+[Concept C](tether/) has two GLB models for inspecting the tether in its closed and parked positions. The [3D viewer](https://smoodh-cap-comparison.vercel.app/tether/inspect.html) lets you turn the models. These are presentation studies only. The STL archive continues to contain just the two grip samples.

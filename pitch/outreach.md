@@ -16,7 +16,9 @@ I buy Smoodh Chocolate regularly. On several occasions I’ve had trouble openin
 
 Could your packaging and quality teams check the torque needed to start and continue turning caps from the same production run? The printed dates are 16/10/26 and 13/04/27. I’ve attached a [close-up of the stamp](../evidence/details/bottle-stamp.jpg) because the batch number overlaps the flavour name.
 
-I’ve also put together a [three-page proposal](Smoodh-Cap-Visual-Pitch.pdf) and an [interactive comparison](https://smoodh-cap-comparison.vercel.app/). Would you consider testing a cap with eight rounded grips against the current design on chilled bottles while retaining the same sealing and tamper-evidence requirements?
+I’ve also put together a [four-page proposal](Smoodh-Cap-Visual-Pitch.pdf) and an [interactive comparison](https://smoodh-cap-comparison.vercel.app/). Would you consider testing a cap with eight rounded grips against the current design on chilled bottles while retaining the same sealing and tamper-evidence requirements?
+
+The last page shows a [tethered version](https://smoodh-cap-comparison.vercel.app/tether/) designed to keep the cap attached and out of the way while drinking. I’d suggest testing it separately so the first trial isolates the effect of the grip.
 
 I’d appreciate a reference number for the report and any feedback on the design. Thank you for looking into it.
 
